@@ -1,0 +1,107 @@
+Dataset1
+
+START
+
+IMPORT numpy as np
+IMPORT os
+
+DEFINE FUNCTION extract_digits(id_number):
+    CONVERT id_number TO string
+    EXTRACT unique digits as integers
+    RETURN sorted list of unique digits
+
+DEFINE FUNCTION generate_random_number(digits):
+    CHOOSE random length between 1 and 3
+    FOR each position in the chosen length:
+        RANDOMLY select a digit from digits
+    CONCATENATE selected digits to form a number
+    RETURN the number as integer
+
+DEFINE FUNCTION generate_datasets(seed, sizes, digits, folder='dataset1'):
+    SET random seed to seed
+    IF folder does not exist:
+        CREATE folder
+    FOR each size in sizes:
+        GENERATE random dataset of given size using generate_random_number(digits)
+        SAVE dataset to text file named "dataset_<size>.txt" in folder
+        PRINT message indicating dataset is saved
+
+SET group_leader_id = 1221305247
+SET sizes = [100, 1000, 10000, 100000, 500000, 1000000]
+SET allowed_digits = extract_digits(group_leader_id)
+CALL generate_datasets(group_leader_id, sizes, allowed_digits)
+
+END
+---------------------------------------------------------------------------------------------------------------------------------------------
+Dataset2
+
+START
+
+IMPORT necessary libraries
+
+SET group_id = [1221303175, 1211105217, 1211101961]
+CALCULATE random_seed as sum(group_id)
+SET random seed to random_seed
+
+DEFINE FUNCTION extract_digits(id_number):
+    CONVERT id_number to string
+    EXTRACT unique digits as integers
+    RETURN sorted list of unique digits
+
+DEFINE FUNCTION generate_random_number(digits, allow_zero=True):
+    IF allow_zero is False:
+        REMOVE zero from digits
+    GENERATE a random number between 0 and 999 using digits
+    RETURN the generated number
+
+SET allowed_digits = extract_digits(random_seed)
+
+GENERATE star names as ["Star A" to "Star T"]
+
+INITIALIZE stars list
+FOR each star name:
+    GENERATE random x, y, z coordinates using generate_random_number(allowed_digits)
+    GENERATE random weight (non-zero) using generate_random_number(allowed_digits, allow_zero=False)
+    GENERATE random profit (non-zero) using generate_random_number(allowed_digits, allow_zero=False)
+    ADD star data to stars list
+
+INITIALIZE graph G
+FOR each star in stars:
+    ADD node to G with star data
+
+FOR each star in stars:
+    INITIALIZE connections set
+    WHILE len(connections) < 3:
+        SELECT a random star
+        IF random star is not the current star and not in connections:
+            ADD edge between current star and random star
+            ADD random star to connections
+
+WHILE len(G.edges) < 54:
+    SELECT two random stars
+    IF there is no edge between the stars:
+        ADD edge between the stars
+
+WHILE len(G.edges) > 54:
+    REMOVE a random edge from G
+
+FOR each edge in G:
+    CALCULATE distance between connected stars
+    STORE distance in edge attributes
+
+IF 'dataset2' directory does not exist:
+    CREATE 'dataset2' directory
+
+WRITE star data to 'dataset2/stars.csv'
+WRITE edge data to 'dataset2/edges.csv'
+
+CREATE adjacency list from G
+WRITE adjacency list to 'dataset2/adjacency_list.csv'
+
+INITIALIZE adjacency matrix with zeros
+POPULATE adjacency matrix with distances from G
+PRINT adjacency matrix as a table
+
+PLOT the graph in 3D space using matplotlib
+
+END
